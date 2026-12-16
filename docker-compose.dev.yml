@@ -1,0 +1,12 @@
+name: it-solutions-dev
+
+services:
+  db:
+    extends:
+      file: docker-compose.yml
+      service: db
+    ports:
+      - 127.0.0.1:${POSTGRES_PORT}:5432
+
+volumes:
+  db-data:

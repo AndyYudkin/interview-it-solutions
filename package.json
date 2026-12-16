@@ -9,42 +9,73 @@
   "scripts": {
     "postinstall": "prisma generate",
     "build": "nest build",
-    "format": "prettier --write \"src/**/*.ts\" prisma.config.ts",
+    "format": "prettier --write \"{src,tests}/**/*.ts\" prisma.config.ts",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
-    "lint": "eslint \"src/**/*.ts\" prisma.config.ts --fix"
+    "lint": "eslint \"{src,tests}/**/*.ts\" prisma.config.ts --fix",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest"
   },
   "dependencies": {
     "@apollo/server": "^5.5.3",
     "@as-integrations/express5": "^1.1.2",
     "@nestjs/apollo": "^14.2.2",
     "@nestjs/common": "^12.6.3",
+    "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.3",
     "@nestjs/graphql": "^14.2.2",
     "@nestjs/platform-express": "^12.6.3",
+    "@nestjs/terminus": "^12.2.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "dotenv": "^18.0.10",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "dataloader": "^2.2.3",
     "graphql": "^16.15.0",
-    "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",
+    "@jest/globals": "^30.5.2",
     "@nestjs/cli": "^12.0.15",
     "@nestjs/schematics": "^12.0.17",
+    "@nestjs/testing": "^12.7.0",
     "@types/node": "^24.0.0",
+    "dotenv": "^18.0.10",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-prettier": "^5.2.2",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
     "globals": "^17.0.0",
+    "jest": "^30.5.2",
     "prettier": "^3.4.2",
     "prisma": "^7.10.1",
-    "source-map-support": "^0.5.21",
+    "ts-jest": "^29.4.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
+  },
+  "jest": {
+    "rootDir": ".",
+    "roots": [
+      "<rootDir>/tests"
+    ],
+    "testEnvironment": "node",
+    "extensionsToTreatAsEsm": [
+      ".ts"
+    ],
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    },
+    "transform": {
+      "^.+\\.ts$": [
+        "ts-jest",
+        {
+          "useESM": true
+        }
+      ]
+    }
   }
 }

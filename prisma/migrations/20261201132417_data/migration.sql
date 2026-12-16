@@ -104,3 +104,5 @@ INSERT INTO "transactions" ("id", "account_from", "account_to", "amount", "statu
   (68, NULL, 501, 42.00, 'COMPLETED', NULL, '2026-01-05 10:00:00+00'),
   (69, NULL, 701, 10000.00, 'COMPLETED', NULL, '2025-11-01 00:00:00+00'),
   (70, NULL, 902, 2000.00, 'COMPLETED', NULL, '2025-11-01 00:00:00+00');
+
+SELECT setval(pg_get_serial_sequence('transactions', 'id'), (SELECT max(id) FROM transactions));

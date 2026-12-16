@@ -1,20 +1,44 @@
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
-import { AppResolver } from './app.resolver.js';
-import { PrismaModule } from './prisma/prisma.module.js';
+
+import { formatError } from './common/format-error.ts';
+import { ConfigDto, schema as configSchema } from './config/schema.ts';
+import { HealthModule } from './health/health.module.ts';
+import { PrismaModule } from './prisma/prisma.module.ts';
+import { UserModule } from './user/user.module.ts';
+import { WalletModule } from './wallet/wallet.module.ts';
 
 @Module({
   imports: [
-    GraphQLModule.forRoot<ApolloDriverConfig>({
+    ConfigModule.forRoot({
+      validationSchema: configSchema,
+    }),
+    GraphQLModule.forRootAsync<ApolloDriverConfig>({
       driver: ApolloDriver,
-      autoSchemaFile: true,
-      playground: false,
-      plugins: [ApolloServerPluginLandingPageLocalDefault()],
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService<ConfigDto, true>) => {
+        const appEnv = config.get('APP_ENV', { infer: true });
+
+        return {
+          nodeEnv: appEnv,
+          autoSchemaFile: true,
+          graphiql: false,
+          formatError,
+          plugins:
+            appEnv === 'production'
+              ? []
+              : [ApolloServerPluginLandingPageLocalDefault()],
+        };
+      },
     }),
     PrismaModule,
+    HealthModule,
+    UserModule,
+    WalletModule,
   ],
-  providers: [AppResolver],
 })
 export class AppModule {}
